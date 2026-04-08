@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduFinder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 p-4 text-white flex justify-between">
+    <h1 class="text-xl font-bold">CollegeFinder</h1>
+    <input id="searchInput" type="text" placeholder="Search colleges..."
+      class="px-3 py-1 rounded text-black">
+  </nav>
+
+  <!-- Filters -->
+  <div class="p-4 flex gap-4 justify-center">
+    <button onclick="filterCategory('All')" class="bg-blue-500 text-white px-4 py-2 rounded">All</button>
+    <button onclick="filterCategory('Engineering')" class="bg-gray-200 px-4 py-2 rounded">Engineering</button>
+    <button onclick="filterCategory('Medical')" class="bg-gray-200 px-4 py-2 rounded">Medical</button>
+    <button onclick="filterCategory('Arts')" class="bg-gray-200 px-4 py-2 rounded">Arts</button>
+  </div>
+
+  <!-- College Cards -->
+  <div id="collegeContainer" class="grid md:grid-cols-3 gap-6 p-6"></div>
+
+  <script>
+    const colleges = [
+      {
+        name: "IIT Bombay",
+        location: "Mumbai",
+        category: "Engineering",
+        desc: "Top engineering institute in India.",
+        img: "https://source.unsplash.com/400x250/?university"
+      },
+      {
+        name: "AIIMS Delhi",
+        location: "Delhi",
+        category: "Medical",
+        desc: "Premier medical institute.",
+        img: "https://source.unsplash.com/400x250/?college"
+      },
+      {
+        name: "St. Xavier's College",
+        location: "Mumbai",
+        category: "Arts",
+        desc: "Renowned arts and commerce college.",
+        img: "https://source.unsplash.com/400x250/?campus"
+      }
+    ];
+
+    const container = document.getElementById("collegeContainer");
+    const searchInput = document.getElementById("searchInput");
+
+    function displayColleges(data) {
+      container.innerHTML = "";
+      data.forEach(college => {
+        container.innerHTML += `
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <img src="${college.img}" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h2 class="text-xl font-bold">${college.name}</h2>
+              <p class="text-gray-600">${college.location}</p>
+              <p class="mt-2">${college.desc}</p>
+              <span class="inline-block mt-3 bg-blue-100 text-blue-600 px-2 py-1 rounded">
+                ${college.category}
+              </span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterCategory(category) {
+      if (category === "All") {
+        displayColleges(colleges);
+      } else {
+        const filtered = colleges.filter(c => c.category === category);
+        displayColleges(filtered);
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      const value = searchInput.value.toLowerCase();
+      const filtered = colleges.filter(c =>
+        c.name.toLowerCase().includes(value)
+      );
+      displayColleges(filtered);
+    });
+
+    displayColleges(colleges);
+  </script>
+
+</body>
+</html>
